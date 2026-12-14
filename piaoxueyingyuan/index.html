@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飘雪影院_在线影视播放平台_高清电影电视剧免费观看</title>
+<meta name="description" content="飘雪影院是专注高清影视播放的在线平台，提供电影、电视剧、动漫、综艺免费观看，支持手机、平板、电脑多端流畅播放。">
+<meta name="keywords" content="飘雪影院,在线影视,高清电影,电视剧免费观看,动漫综艺">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6df6;
+  --brand-dark:#1b4bd1;
+  --brand-soft:#eaf1ff;
+  --accent:#f05a7e;
+  --ink:#161b2c;
+  --ink-2:#3a4160;
+  --muted:#6b7490;
+  --line:#e3e8f4;
+  --bg:#f5f8ff;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,58,120,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.75rem;height:.75rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 0 0 4px var(--brand-soft);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand-soft);color:var(--brand-dark);
+  border:1px solid #cfdcff;border-radius:10px;padding:.35rem .7rem;font-size:.9rem;
+}
+.main-nav{display:flex;gap:.2rem;flex-wrap:wrap;font-size:.94rem}
+.main-nav a{
+  padding:.4rem .75rem;border-radius:999px;color:var(--ink-2);transition:.2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+.header-tools{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.search-box{display:flex;align-items:center;gap:.35rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.3rem .35rem .3rem .85rem}
+.search-box input{border:0;background:transparent;outline:none;width:9.5rem;font-size:.9rem;color:var(--ink)}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.32rem .85rem;font-size:.86rem;
+  transition:.2s;
+}
+.search-box button:hover{background:var(--brand-dark)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#12306e 0%,#2f6df6 52%,#6b5bf0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.22),transparent 55%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.5rem 0 3.8rem}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero p{margin:0 0 1.4rem;color:#dbe6ff;font-size:1.02rem;max-width:34rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.6rem}
+.hero-badges li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.24rem .8rem;font-size:.85rem}
+.btn-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;border:0;border-radius:12px;padding:.7rem 1.4rem;font-weight:600;transition:.22s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+.hero-visual{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 44px rgba(9,26,70,.35);border:1px solid rgba(255,255,255,.28)}
+.hero-visual img{aspect-ratio:16/10;object-fit:cover}
+
+/* Sections */
+section{padding:3.2rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;color:var(--brand);background:var(--brand-soft);padding:.2rem .7rem;border-radius:999px;margin-bottom:.7rem;font-weight:600}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.1rem 0 .7rem;line-height:1.35}
+h3{font-size:1.08rem;margin:0 0 .45rem}
+.lead{color:var(--muted);margin:0}
+
+/* Grid cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);border-color:#c8d8ff;box-shadow:0 14px 34px rgba(31,58,120,.16)}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:700;margin-bottom:.8rem;font-size:1rem;
+}
+
+/* Movie cards */
+.movie-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.movie-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(31,58,120,.18)}
+.movie-card .thumb{position:relative;overflow:hidden}
+.movie-card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .35s}
+.movie-card:hover .thumb img{transform:scale(1.05)}
+.movie-card .tag{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(22,27,44,.72);color:#fff;
+  font-size:.74rem;padding:.12rem .55rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.movie-body{padding:.95rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.movie-body .meta{font-size:.82rem;color:var(--muted)}
+.movie-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.movie-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.6rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;
+  font-size:.82rem;color:var(--ink-2);transition:.2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.mini-btn.liked{color:var(--accent);border-color:#ffd0dc;background:#fff5f8}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .95rem;font-size:.88rem;
+  color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-msg{display:none;text-align:center;color:var(--muted);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+.empty-msg.show{display:block}
+
+/* News list */
+.news-list{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow);transition:.22s;
+}
+.news-item:hover{border-color:#c8d8ff;transform:translateY(-3px)}
+.news-item time{font-size:.78rem;color:var(--brand);font-weight:600;letter-spacing:.04em}
+.news-item p{margin:.4rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.15rem;box-shadow:var(--shadow);
+}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.2rem;color:var(--brand);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(115deg,var(--brand-dark),var(--brand) 60%,#7a68f4);
+  color:#fff;border-radius:22px;padding:2.4rem 2rem;display:grid;grid-template-columns:1.4fr .6fr;gap:1.5rem;align-items:center;
+  box-shadow:0 18px 40px rgba(31,58,120,.24);
+}
+.cta-band h2{color:#fff;margin-top:0}
+.cta-band p{color:#dbe6ff;margin:.2rem 0 1.2rem}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark)}
+
+/* Footer */
+.site-footer{background:#101733;color:#c2cbe4;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:.1rem 0 .8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.9rem;display:grid;gap:.4rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);opacity:0;pointer-events:none;
+  background:rgba(22,27,44,.92);color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;
+  transition:.28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 8px 20px rgba(31,58,120,.3);
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{display:none;width:100%;flex-direction:column;order:3;padding:.4rem 0}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.5rem .8rem}
+  .header-tools{order:2}
+  .search-box input{width:6.5rem}
+  .grid-3,.grid-2,.news-list{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .movie-actions{gap:.35rem}
+  section{padding:2.3rem 0}
+  .cta-band{padding:1.7rem 1.3rem}
+}
+@media (max-width:480px){
+  .grid-4{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .header-inner{gap:.5rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="飘雪影院首页">飘雪影院</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#features">平台特色</a>
+      <a href="#library">影视专区</a>
+      <a href="#guide">观影指南</a>
+      <a href="#news">影视资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入计划</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+        <input type="search" id="searchInput" placeholder="搜索影片名称或类型" aria-label="搜索影片">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">高清影视 · 多端同步</span>
+        <h1 id="hero-title">飘雪影院：把高清光影装进口袋的在线观影平台</h1>
+        <p>飘雪影院专注电影、电视剧、动漫与综艺的高清播放体验。无论是通勤路上的碎片时间，还是周末夜晚的沙发时光，打开飘雪影院即可流畅观看，画面清晰、加载迅速、界面清爽。</p>
+        <ul class="hero-badges">
+          <li>1080P 高清画质</li>
+          <li>手机端自适应</li>
+          <li>分类智能推荐</li>
+          <li>无弹窗干扰</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#library">浏览影视专区</a>
+          <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="飘雪影院高清观影场景：影院银幕与观众席的温暖灯光" loading="lazy" width="900" height="563">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">平台特色</span>
+        <h2 id="features-title">为什么观众选择飘雪影院</h2>
+        <p class="lead">我们围绕“看得清、找得到、看得顺”三个核心问题打磨产品，让飘雪影院成为日常追剧与补片时的省心入口。以下六个方向，是飘雪影院长期坚持的体验标准。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico">清</div>
+          <h3>画质清晰稳定</h3>
+          <p>飘雪影院提供多档分辨率选择，网络波动时自动匹配码率，减少缓冲卡顿。暗部细节与高光层次兼顾，深夜追剧也舒适护眼。</p>
+        </article>
+        <article class="card">
+          <div class="ico">快</div>
+          <h3>加载迅速省心</h3>
+          <p>页面结构精简、资源按需加载，进入飘雪影院首页即可快速看到推荐内容。搜索与筛选即时响应，省去反复翻找的麻烦。</p>
+        </article>
+        <article class="card">
+          <div class="ico">全</div>
+          <h3>内容分类齐全</h3>
+          <p>电影、电视剧、动漫、综艺、纪录片次元清晰，配合类型标签与年份筛选，快速锁定想看的作品，飘雪影院让发现好片变简单。</p>
+        </article>
+        <article class="card">
+          <div class="ico">适</div>
+          <h3>全端自适应</h3>
+          <p>从大屏显示器到手机竖屏，飘雪影院采用响应式布局，导航可折叠、卡片自动换行，手指点击区域宽裕，单手操作也顺畅。</p>
+        </article>
+        <article class="card">
+          <div class="ico">静</div>
+          <h3>界面干净克制</h3>
+          <p>摒弃干扰性浮层，播放页聚焦内容本身。飘雪影院以中性色打底、主色点缀，长时间浏览也不易视觉疲劳。</p>
+        </article>
+        <article class="card">
+          <div class="ico">记</div>
+          <h3>观看偏好记忆</h3>
+          <p>收藏与点赞状态即时保存，回访飘雪影院时快速找回感兴趣的作品，形成个人专属的片单入口，追剧不再断档。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">影视专区</span>
+        <h2 id="library-title">飘雪影院本周热播片单</h2>
+        <p class="lead">按类型快速筛选，点击标签切换可见内容；喜欢或想稍后观看的作品，可点亮“收藏”或“点赞”标记，状态会即时更新。</p>
+      </div>
+
+      <div class="filters" id="filters" role="tablist" aria-label="影片类型筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="movie" role="tab" aria-selected="false">电影</button>
+        <button class="chip" data-filter="drama" role="tab" aria-selected="false">电视剧</button>
+        <button class="chip" data-filter="anime" role="tab" aria-selected="false">动漫</button>
+        <button class="chip" data-filter="show" role="tab" aria-selected="false">综艺</button>
+        <button class="chip" data-filter="doc" role="tab" aria-selected="false">纪录片</button>
+      </div>
+
+      <div class="grid grid-3" id="movieGrid">
+
+        <article class="movie-card" data-type="movie" data-title="雪线之上 剧情电影">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=700&q=70" alt="电影《雪线之上》剧照：雪山与清晨逆光中的登山者剪影" loading="lazy" width="700" height="438">
+            <span class="tag">电影</span>
+          </div>
+          <div class="movie-body">
+            <h3>《雪线之上》</h3>
+            <span class="meta">剧情 / 冒险 · 2026 · 118 分钟</span>
+            <p>一支登山队在风雪中遭遇路线封堵，队长的决定牵动全队命运。飘雪影院 4K 修复版本，画面层次分明。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="128">👍 点赞 <span>128</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="drama" data-title="长街灯火 都市电视剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="电视剧《长街灯火》剧照：夜晚城市长街的暖黄路灯与行人" loading="lazy" width="700" height="438">
+            <span class="tag">电视剧</span>
+          </div>
+          <div class="movie-body">
+            <h3>《长街灯火》</h3>
+            <span class="meta">都市 / 情感 · 2026 · 40 集</span>
+            <p>三户人家在长街老宅里度过的十年，生活琐碎与时代变迁交织。飘雪影院支持连播模式，追剧更连贯。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="96">👍 点赞 <span>96</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="anime" data-title="星海小舟 动画动漫">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=70" alt="动画《星海小舟》画面：深蓝星空中航行的小舟与银河" loading="lazy" width="700" height="438">
+            <span class="tag">动漫</span>
+          </div>
+          <div class="movie-body">
+            <h3>《星海小舟》</h3>
+            <span class="meta">治愈 / 冒险 · 2026 · 24 集</span>
+            <p>少年乘一叶小舟穿越星河，寻找失踪的姐姐。手绘质感与柔和配乐相得益彰，飘雪影院提供日语与国语双版本。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="211">👍 点赞 <span>211</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="show" data-title="周末厨房 美食综艺">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" alt="综艺《周末厨房》现场：厨师在明亮厨房中摆盘的家常菜品" loading="lazy" width="700" height="438">
+            <span class="tag">综艺</span>
+          </div>
+          <div class="movie-body">
+            <h3>《周末厨房》</h3>
+            <span class="meta">美食 / 生活 · 2026 · 12 期</span>
+            <p>四位主厨用一小时的预算与时间，为陌生家庭做一顿饭。轻松下饭，飘雪影院提供分段观看与全片播放。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="74">👍 点赞 <span>74</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="doc" data-title="潮汐笔记 自然纪录片">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=700&q=70" alt="纪录片《潮汐笔记》画面：海浪退去后的湿润沙滩与海鸟" loading="lazy" width="700" height="438">
+            <span class="tag">纪录片</span>
+          </div>
+          <div class="movie-body">
+            <h3>《潮汐笔记》</h3>
+            <span class="meta">自然 / 人文 · 2026 · 6 集</span>
+            <p>记录沿海渔村在四季潮汐中的生活节律。画面细腻、解说克制，飘雪影院推荐佩戴耳机观看。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="158">👍 点赞 <span>158</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="movie" data-title="雨夜信号 悬疑电影">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="电影《雨夜信号》剧照：雨夜街道上湿漉漉的反光路面" loading="lazy" width="700" height="438">
+            <span class="tag">电影</span>
+          </div>
+          <div class="movie-body">
+            <h3>《雨夜信号》</h3>
+            <span class="meta">悬疑 / 犯罪 · 2025 · 106 分钟</span>
+            <p>深夜电台收到一段来自十年前的求救信号，主持人决定独自追查。飘雪影院提供高清原声与中文字幕。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="183">👍 点赞 <span>183</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="drama" data-title="古镇新客 年代电视剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=70" alt="电视剧《古镇新客》画面：江南古镇石板路与白墙黛瓦" loading="lazy" width="700" height="438">
+            <span class="tag">电视剧</span>
+          </div>
+          <div class="movie-body">
+            <h3>《古镇新客》</h3>
+            <span class="meta">年代 / 群像 · 2026 · 36 集</span>
+            <p>一位年轻邮差进入古镇，把信件连同变动时代一起送进每户人家。飘雪影院支持倍速与记忆播放进度。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="88">👍 点赞 <span>88</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="anime" data-title="风铃商店 奇幻动漫">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&q=70" alt="动画《风铃商店》画面：街角店铺屋檐下悬挂的玻璃风铃" loading="lazy" width="700" height="438">
+            <span class="tag">动漫</span>
+          </div>
+          <div class="movie-body">
+            <h3>《风铃商店》</h3>
+            <span class="meta">奇幻 / 日常 · 2025 · 12 集</span>
+            <p>只在雨天营业的风铃商店，替客人归还一段丢失的记忆。飘雪影院上线完整合集，适合周末一口气看完。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="245">👍 点赞 <span>245</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="show" data-title="声音实验室 音乐综艺">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=700&q=70" alt="综艺《声音实验室》现场：录音棚内的调音台与麦克风" loading="lazy" width="700" height="438">
+            <span class="tag">综艺</span>
+          </div>
+          <div class="movie-body">
+            <h3>《声音实验室》</h3>
+            <span class="meta">音乐 / 竞技 · 2026 · 10 期</span>
+            <p>歌手与制作人共同完成一首歌的诞生，观众投票决定最终编曲方向。飘雪影院提供现场原声版本。</p>
+            <div class="movie-actions">
+              <button class="mini-btn like-btn" data-base="66">👍 点赞 <span>66</span></button>
+              <button class="mini-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-msg" id="emptyMsg">没有找到匹配的影片，换一个类型或关键词试试吧。</p>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">观影指南</span>
+        <h2 id="guide-title">在飘雪影院获得更好观看体验的四个方法</h2>
+        <p class="lead">同一部作品，在不同设备与网络环境下体验差异很大。以下建议来自飘雪影院日常的播放测试，简单易行，能明显改善流畅度与舒适度。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>一、根据网络调整清晰度</h3>
+          <p>家庭宽带稳定时，飘雪影院默认开启高码率档位，细节更完整；移动网络或公共 Wi‑Fi 环境下，切换至自适应档位可显著减少缓冲。建议在开始观看前停留几秒，让播放器完成一次测速与码率匹配。</p>
+        </article>
+        <article class="card">
+          <h3>二、善用标签与排序</h3>
+          <p>飘雪影院的作品库按类型、年份、地区组织，先选大类再用标签缩小范围，比逐个翻页效率更高。想找新片可关注“本周新增”，想重温经典可关注“高分合集”，片单常看常新。</p>
+        </article>
+        <article class="card">
+          <h3>三、收藏与连播管理</h3>
+          <p>把想看的作品点亮收藏，飘雪影院会在收藏夹中保留你的标记；系列剧集建议开启连播，播放器会自动衔接下一集并记忆进度，第二天回来无需重新查找位置。</p>
+        </article>
+        <article class="card">
+          <h3>四、护眼与音量细节</h3>
+          <p>长时间观看时，将屏幕亮度调到环境光的 1.5 倍左右，开启护眼模式减少蓝光；戴耳机时适当降低整体音量，保留对白清晰度的同时保护听力。飘雪影院在夜间模式下会自动柔化界面亮度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">影视资讯</span>
+        <h2 id="news-title">飘雪影院近期动态与行业观察</h2>
+        <p class="lead">我们持续整理与影视观看体验相关的消息，涵盖片单更新、画质技术、观众反馈等方向，帮助你了解飘雪影院的最新变化。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-12-01">2026 年 12 月 1 日</time>
+          <h3>冬季片单上线：飘雪影院新增 60 部高清作品</h3>
+          <p>本次更新覆盖剧情片、动画长片与自然纪录片三大类，其中 18 部支持 4K 修复画质。飘雪影院同步优化了分类页的加载顺序，首屏可见内容更多。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+          <h3>播放器内核升级，弱网环境缓冲时间下降约三成</h3>
+          <p>新的码率预测策略在移动网络下表现更稳定，飘雪影院的起播速度与中途卡顿率均有改善，尤其适用于地铁与高铁等信号起伏场景。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+          <h3>观众调研：七成用户更在意“找片效率”而非画质档位</h3>
+          <p>飘雪影院针对 1200 名回访用户进行问卷，结果显示筛选标签与搜索联想是影响体验的关键。后续版本将强化关键词联想与同类推荐。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-09">2026 年 11 月 9 日</time>
+          <h3>字幕体验优化：中英双语错行显示方案测试</h3>
+          <p>在纪录片与动画频道，飘雪影院测试了更简洁的双语字幕排布，减少遮挡画面的同时保留阅读节奏，测试反馈良好，将逐步扩大范围。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-02">2026 年 11 月 2 日</time>
+          <h3>年度口碑盘点：这些作品在飘雪影院被反复回看</h3>
+          <p>从收藏与完播数据看，情感剧集与自然纪录片最容易被重复观看。飘雪影院据此推出“复看榜”，把高完播作品放在首页显著位置。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-24">2026 年 10 月 24 日</time>
+          <h3>无障碍改进：键盘导航与焦点高亮全面覆盖</h3>
+          <p>飘雪影院为导航、筛选与按钮补齐焦点样式与语义标签，使用键盘或读屏工具同样可以完成搜索、筛选与收藏操作，界面可访问性进一步提升。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于飘雪影院的问答</h2>
+        <p class="lead">整理观众最常提出的问题，点击问题即可展开查看详情。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>飘雪影院支持哪些设备观看？</summary>
+          <p>飘雪影院采用响应式网页设计，在电脑、平板与手机上均可直接打开并自适应排版。移动端导航会折叠为菜单按钮，播放控制区域也会随屏幕宽度调整，方便单手操作。</p>
+        </details>
+        <details>
+          <summary>为什么同一部影片在不同时段清晰度不同？</summary>
+          <p>飘雪影院会依据当前网络状况自动匹配码率。若你希望保持固定清晰度，可在播放器设置中手动锁定档位，但网络波动时可能需要更长的缓冲时间。</p>
+        </details>
+        <details>
+          <summary>收藏和点赞的数据会保存吗？</summary>
+          <p>收藏与点赞状态会记录在当前浏览器中，再次访问飘雪影院时仍然保留，方便你快速回到感兴趣的片单。清除浏览器站点数据后，这些记录会同步清空。</p>
+        </details>
+        <details>
+          <summary>如何使用搜索快速找到想看的作品？</summary>
+          <p>在顶部搜索框输入影片名称、类型或关键词，飘雪影院会即时过滤当前片单并给出结果提示。若没有匹配内容，页面会给出明确提示，方便你更换关键词再试。</p>
+        </details>
+        <details>
+          <summary>飘雪影院的片单多久更新一次？</summary>
+          <p>飘雪影院通常按周更新片单，节假日与重点档期会追加专题合集。分类标签与排序也会同步调整，确保观众看到的内容保持新鲜与有序。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="join-title">把飘雪影院加入你的日常观影清单</h2>
+          <p>新片推荐、专题合集与体验优化进展，都会第一时间同步。你也可以复制页面链接分享给同样爱看电影的朋友。</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#library">回到热播片单</a>
+            <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制当前链接</button>
+          </div>
+        </div>
+        <div>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.6rem;color:#e7eeff;font-size:.94rem">
+            <li>✓ 每周片单更新提醒</li>
+            <li>✓ 画质与流畅度优化进展</li>
+            <li>✓ 收藏片单跨设备回忆</li>
+            <li>✓ 新功能内测优先体验</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff">飘雪影院</div>
+        <p style="font-size:.9rem;margin:.7rem 0 0;color:#a9b5d4">飘雪影院是专注高清影视播放的在线平台，覆盖电影、电视剧、动漫、综艺与纪录片，坚持清爽界面与流畅体验，让每一次打开都值得期待。</p>
+      </div>
+      <div>
+        <h4>浏览入口</h4>
+        <ul>
+          <li><a href="#library">本周热播</a></li>
+          <li><a href="#features">平台特色</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#news">影视资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门类型</h4>
+        <ul>
+          <li><a href="#library">高清电影</a></li>
+          <li><a href="#library">都市电视剧</a></li>
+          <li><a href="#library">治愈动漫</a></li>
+          <li><a href="#library">自然纪录片</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#guide">播放设置</a></li>
+          <li><a href="#join">分享与收藏</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 飘雪影院 · 高清影视在线观看平台</span>
+      <span>关键词：飘雪影院 · 在线影视 · 高清电影 · 电视剧免费观看</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部" type="button">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"飘雪影院",
+  "url":"https://www.piaoxueyingyuan.example/",
+  "description":"飘雪影院是专注高清影视播放的在线平台，提供电影、电视剧、动漫、综艺免费观看，支持手机、平板、电脑多端流畅播放。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"飘雪影院",
+    "url":"https://www.piaoxueyingyuan.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.piaoxueyingyuan.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* Mobile nav toggle */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* Filter chips */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.movie-card');
+  var emptyMsg = document.getElementById('emptyMsg');
+  function applyFilter(type, keyword){
+    var visible = 0;
+    cards.forEach(function(card){
+      var okType = (type === 'all') || (card.dataset.type === type);
+      var okKw = !keyword || card.dataset.title.toLowerCase().indexOf(keyword.toLowerCase()) > -1;
+      var show = okType && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyMsg.classList.toggle('show', visible === 0);
+  }
+  var currentType = 'all';
+  var currentKeyword = '';
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      currentType = chip.dataset.filter;
+      applyFilter(currentType, currentKeyword);
+    });
+  });
+
+  /* Search */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    currentKeyword = searchInput.value.trim();
+    applyFilter(currentType, currentKeyword);
+    if(currentKeyword){
+      showToast('已按“' + currentKeyword + '”筛选片单');
+      document.getElementById('library').scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      showToast('已显示全部类型作品');
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){
+      currentKeyword = '';
+      applyFilter(currentType, '');
+    }
+  });
+
+  /* Like buttons */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var span = btn.querySelector('span');
+    var base = parseInt(btn.dataset.base, 10);
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已为这部作品点赞' : '已取消点赞');
+    });
+  });
+
+  /* Favorite buttons */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('active', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏，稍后可在片单中找回');
+    });
+  });
+
+  /* Copy link */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var link = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){
+        showToast('链接已复制，快去分享给朋友吧');
+      }).catch(function(){
+        showToast('链接：' + link);
+      });
+    } else {
+      showToast('链接已准备好，可手动复制');
+    }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
